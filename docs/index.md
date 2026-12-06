@@ -1,6 +1,12 @@
 # skillsync
 
-`skillsync` is a proof of concept for a skills hub: one Git repository that holds agent skills and agents for many projects. Each project lists what it wants in a YAML manifest. `skillsync` installs exactly that, pinned to a hub revision and checked against policy. It then records every installed file in a lockfile with its SHA-256 digest.
+Projects that use coding agents tend to keep their own copies of skills and agents, and these copies can drift apart. `skillsync` keeps one shared set in a Git repository and installs a pinned version in each project, so a fix reaches every project you choose.
+
+## Overview
+
+`skillsync` is a proof of concept for a skills hub: one Git repository that holds skills and agents for many projects. Skills use the [Agent Skills](https://agentskills.io/specification) format, and agents use [Oracle Agent Spec](https://oracle.github.io/agent-spec/26.3.1/docs_home.html). Each project lists what it wants in a YAML manifest. `skillsync` installs exactly that, pinned to a hub revision and checked against policy, and records every file's SHA-256 digest in a lockfile. A project can also skip the copy and receive its skills over [MCP](mcp.md) instead.
+
+The design borrows from [Argo CD](https://argo-cd.readthedocs.io/en/stable/), which keeps Kubernetes clusters in step with a Git repository. Like Argo CD, `skillsync` follows [GitOps](https://opengitops.dev/): Git is the source of truth, and each project pulls a pinned revision of it. Its manifests share the Argo CD shape (`apiVersion`, `kind`, `metadata`, `spec`), and its dashboard shows each project's sync status and health.
 
 ## What the hub keeps apart
 
@@ -9,8 +15,6 @@ The hub separates three things, so each can change on its own:
 1. Skills: what an agent knows how to do. Skills use the [Agent Skills](https://agentskills.io/specification) format (`SKILL.md`). Anthropic [published the format as an open standard](https://siliconangle.com/2025/12/18/anthropic-makes-agent-skills-open-standard/) and later [gave it to the Agentic AI Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation).
 2. Agents: how an agent is defined. Agents are [Oracle Agent Spec 26.3.1](https://oracle.github.io/agent-spec/26.3.1/docs_home.html) YAML, with the model left as a `$component_ref` role. Oracle's Agent Spec is not [Prime Vector's Open Agent Spec](https://www.openagentspec.dev/), an unrelated project with a similar name.
 3. Models: which model runs each role. A binding in the project's manifest fills each role, so only the project names a provider.
-
-The design follows [GitOps](https://opengitops.dev/). The Git repository is the source of truth, and each project pulls a pinned revision of it.
 
 ## What the hub holds
 

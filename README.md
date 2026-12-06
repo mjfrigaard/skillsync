@@ -1,6 +1,12 @@
 # skillsync
 
+Projects that use coding agents tend to keep their own copies of skills and agents, and these copies can drift apart. `skillsync` keeps one shared set in a Git repo and installs a pinned version in each project, so a fix reaches every project you choose.
+
+## Overview
+
 `skillsync` is a proof of concept for a skills hub. The hub is one Git repository that holds agent skills ([Agent Skills](https://agentskills.io/specification)) and agents ([Oracle Agent Spec](https://oracle.github.io/agent-spec/26.3.1/docs_home.html)) for many projects. Each project lists what it wants in a YAML manifest. `skillsync` installs exactly that, pinned to a hub revision and checked against policy, and records every file's SHA-256 digest in a lockfile.
+
+The design borrows from [Argo CD](https://argo-cd.readthedocs.io/en/stable/), which keeps Kubernetes clusters in step with a Git repository. Like Argo CD, `skillsync` treats Git as the source of truth. Its manifests share the Argo CD shape (`apiVersion`, `kind`, `metadata`, `spec`), and its dashboard shows each project's sync status and health.
 
 ## Quick start
 
