@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "skillsync/v1"
+    },
+    "kind": {
+      "const": "Policy"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "providers": {
+          "type": "object",
+          "properties": {
+            "allowed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "catalog": {
+          "type": "object",
+          "properties": {
+            "minStatus": {
+              "enum": [
+                "draft",
+                "stable",
+                "validated"
+              ]
+            }
+          }
+        },
+        "skills": {
+          "type": "object",
+          "properties": {
+            "pinBy": {
+              "const": "sha256"
+            },
+            "permissionGrants": {
+              "const": "none"
+            }
+          }
+        },
+        "gates": {
+          "type": "object",
+          "properties": {
+            "updates": {
+              "const": "pull-request"
+            }
+          }
+        },
+        "agentspecVersion": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

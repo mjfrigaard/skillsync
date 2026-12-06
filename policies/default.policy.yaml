@@ -1,0 +1,16 @@
+# Rules every `skillsync sync` enforces. A project may tighten them, never loosen them.
+apiVersion: skillsync/v1
+kind: Policy
+metadata:
+  name: default
+spec:
+  providers:
+    allowed: [OpenAiConfig, OpenAiCompatibleConfig, OllamaConfig, VllmConfig]
+  catalog:
+    minStatus: stable          # draft < stable < validated
+  skills:
+    pinBy: sha256              # every installed file digest goes in the lockfile
+    permissionGrants: none     # SKILL.md frontmatter may not set allowed-tools
+  gates:
+    updates: pull-request      # never auto-merge a hub update
+  agentspecVersion: ">=26.3,<27"

@@ -1,0 +1,60 @@
+# Copy to .github/workflows/skillsync-update.yml in a project that has skills.app.yaml.
+# Runs on a weekly schedule, by hand, or when the hub sends a skillsync-release event.
+# A passing update opens a pull request; a release that breaks policy opens an issue.
+# Never merges anything: a reviewer decides.
+name: skillsync update
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [skillsync-release]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install skillsync
+        env:
+          HUB_TOKEN: ${{ secrets.SKILLSYNC_HUB_TOKEN }}  # read only token for a private hub
+        run: |
+          git config --global url."https://x-access-token:${HUB_TOKEN}@github.com/".insteadOf "https://github.com/"
+          pip install "git+https://github.com/mjfrigaard/skillsync.git#subdirectory=tools/skillsync"
+      - name: Update
+        id: update
+        run: |
+          set +e
+          skillsync update --summary "$RUNNER_TEMP/summary.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open a pull request
+        if: steps.update.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          rev=$(grep -m1 'revision:' skills.app.yaml | awk '{print $2}')
+          branch="skillsync/$rev"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -m "skillsync: update hub to $rev"
+          git push -u origin "$branch"
+          gh pr create --title "skillsync: update hub to $rev" --body-file "$RUNNER_TEMP/summary.md"
+      - name: Open an issue
+        if: steps.update.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "skillsync: hub release breaks policy" \
+            --body-file "$RUNNER_TEMP/summary.md"

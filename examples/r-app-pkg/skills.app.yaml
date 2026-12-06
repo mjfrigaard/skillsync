@@ -1,0 +1,32 @@
+# Example project manifest: an R Shiny app-package that wants the hub's
+# app-package agent and its skills. Copy into a project and change `source`
+# to the hub's Git URL.
+apiVersion: skillsync/v1
+kind: Application
+metadata:
+  name: r-app-pkg-example
+spec:
+  source: ../..                     # this hub; use https://github.com/mjfrigaard/skillsync.git in a real project
+  revision: main                    # pin a tag (v0.1.0) once releases exist
+  delivery: files
+  policies: [default]
+  install:
+    skills: .agents/skills
+    agents: .agents/agents
+    flows: .agents/flows
+  skills:
+    - r/r-scaffold-pkg
+    - r/r-structure-shiny
+    - r/r-document-pkg
+    - r/r-manage-deps
+    - r/r-test-shiny
+    - r/r-program
+  agents:
+    - r/r-shiny-app-pkg              # llm_config: $component_ref coder
+  flows:
+    - r/r-test-loop                  # same coder role; run with skillsync run
+  models:
+    coder:
+      type: OpenAiCompatibleConfig
+      url: ${CODER_ENDPOINT}         # from the environment, never committed
+      model_id: ${CODER_MODEL}

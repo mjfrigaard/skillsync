@@ -1,0 +1,49 @@
+[project]
+site_name = "skillsync"
+site_description = "Pinned agent skills and Agent Spec agents from a Git hub"
+repo_url = "https://github.com/mjfrigaard/skillsync"
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = "getting-started.md" },
+  { "Manifests and policy" = "manifests.md" },
+  { "Run on a cloud VM" = "setup.md" },
+  { "Flows" = "flows.md" },
+  { "MCP delivery" = "mcp.md" },
+  { "Updates" = "updates.md" },
+  { "Overlays and evals" = "evals.md" },
+  { "Dashboard" = "dashboard.md" },
+  { "Coding clients" = "clients.md" },
+  { "References" = "references.md" },
+]
+
+[project.theme]
+features = ["content.code.copy", "navigation.footer", "navigation.instant", "search.highlight"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

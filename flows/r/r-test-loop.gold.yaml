@@ -1,0 +1,27 @@
+# Gold set for r/r-test-loop: requests paired with approved testthat tests.
+# skillsync eval runs the flow on each request, then runs the approved tests
+# (accept) against the code the flow returns. A case passes when they pass.
+flow: r/r-test-loop
+threshold: 0.8
+cases:
+  - id: add-one
+    inputs:
+      request: Write add_one(x), which adds 1 to a numeric vector and errors on non-numeric input.
+    accept: |
+      test_that("adds one", expect_equal(add_one(c(1, 2)), c(2, 3)))
+      test_that("rejects text", expect_error(add_one("a")))
+  - id: count-na
+    inputs:
+      request: Write count_na(df), which returns a named integer vector of missing values per column of a data frame and errors when df is not a data frame.
+    accept: |
+      test_that("counts per column", {
+        df <- data.frame(a = c(1, NA, 3), b = c(NA, NA, "x"))
+        expect_equal(count_na(df), c(a = 1L, b = 2L))
+      })
+      test_that("rejects non data frames", expect_error(count_na(1:3)))
+  - id: safe-divide
+    inputs:
+      request: Write safe_divide(x, y), which divides x by y element-wise and returns NA where y is 0.
+    accept: |
+      test_that("divides", expect_equal(safe_divide(c(4, 9), c(2, 3)), c(2, 3)))
+      test_that("NA for zero", expect_equal(safe_divide(c(1, 2), c(0, 1)), c(NA, 2)))

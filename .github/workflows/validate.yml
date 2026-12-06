@@ -1,0 +1,36 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install testthat
+        run: Rscript -e 'install.packages("testthat")'
+      - name: Install skillsync
+        run: pip install -e "tools/skillsync[test,run]"
+      - name: Validate hub (catalog, schemas, skills, Agent Spec agents and flows)
+        run: skillsync validate --hub .
+      - name: Test skillsync
+        run: pytest -q tools/skillsync/tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify MCP skills (SEP-2640)
+        run: >
+          npx -y @modelcontextprotocol/inspector --cli
+          skillsync serve --hub . --revision HEAD
+          --method skills/list --verify --skill-catalog-max-skills 256

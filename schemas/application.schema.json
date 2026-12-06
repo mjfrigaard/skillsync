@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Application",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "skillsync/v1"
+    },
+    "kind": {
+      "const": "Application"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "source",
+        "revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Git URL or local path of the hub"
+        },
+        "revision": {
+          "type": "string",
+          "description": "Tag, branch or commit"
+        },
+        "delivery": {
+          "enum": [
+            "files",
+            "mcp"
+          ],
+          "default": "files"
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "default"
+          ]
+        },
+        "install": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skills": {
+              "type": "string"
+            },
+            "agents": {
+              "type": "string"
+            },
+            "flows": {
+              "type": "string"
+            }
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          }
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          }
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          }
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "updates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "range": {
+              "type": "string",
+              "description": "Release tags update may move to, for example \">=0.1,<1\""
+            }
+          }
+        },
+        "overlays": {
+          "type": "string",
+          "description": "Project folder of files to add to hub skills: <folder>/<group>/<skill>/..."
+        },
+        "skillPrompt": {
+          "enum": [
+            "catalog",
+            "preload",
+            "names"
+          ],
+          "default": "catalog",
+          "description": "What a flow's agents see of their skills: name and description with load tools, the full SKILL.md, or names only"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "copilot",
+              "claude"
+            ]
+          },
+          "description": "Coding clients to render agents (and skills) for"
+        }
+      }
+    }
+  }
+}

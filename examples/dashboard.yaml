@@ -1,0 +1,13 @@
+# Projects the dashboard reads. A local entry names a folder; a GitHub entry
+# names a repository (and an optional folder and ref) read through the
+# contents API with GITHUB_TOKEN or GH_TOKEN.
+hub:
+  source: ..
+  revision: main
+projects:
+  - name: r-app-pkg (local)
+    path: r-app-pkg
+  - name: r-app-pkg (GitHub)
+    repo: mjfrigaard/skillsync
+    dir: examples/r-app-pkg
+    ref: main

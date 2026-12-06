@@ -1,0 +1,52 @@
+# Copy to .github/workflows/build-installers.yml
+# Edit the matrix. Drop linux for bundled/auto-download.
+name: build-installers
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest,   platform: mac,   arch: arm64 }
+          - { os: macos-15-intel, platform: mac,   arch: x64 }
+          - { os: windows-latest, platform: win,   arch: x64 }
+          - { os: ubuntu-latest,  platform: linux, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    env:                       # job level: the composite action cannot see step-level env
+      CSC_LINK: ${{ secrets.CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # R: install the package itself from the checkout so launcher + shinylive can find it
+      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: local::.
+
+      - uses: coatless-actions/shiny-to-electron@v1
+        with:
+          appdir: electron/app
+          app-name: My App            # match app.name in _shinyelectron.yml
+          platform: ${{ matrix.platform }}
+          arch: ${{ matrix.arch }}
+          sign: ${{ env.CSC_LINK != '' }}
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: dist/** }

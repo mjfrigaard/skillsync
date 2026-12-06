@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalog",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "skillsync/v1"
+    },
+    "kind": {
+      "const": "Catalog"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "path",
+              "version",
+              "owner",
+              "status",
+              "tier"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "skill",
+                  "agent",
+                  "flow"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^\\d+\\.\\d+\\.\\d+$"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "draft",
+                  "stable",
+                  "validated"
+                ]
+              },
+              "tier": {
+                "enum": [
+                  "standard",
+                  "regulated"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

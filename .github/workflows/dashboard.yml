@@ -1,0 +1,30 @@
+name: dashboard
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e tools/skillsync
+      - name: Build the page
+        env:
+          # Read only token (contents: read) for every project repo in examples/dashboard.yaml.
+          GITHUB_TOKEN: ${{ secrets.DASHBOARD_TOKEN || github.token }}
+        run: skillsync dashboard -c examples/dashboard.yaml -o dashboard.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: dashboard.html

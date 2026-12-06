@@ -1,0 +1,217 @@
+# Every skill, agent and flow in the hub. Hub metadata lives here, never in SKILL.md.
+apiVersion: skillsync/v1
+kind: Catalog
+metadata:
+  name: skillsync
+spec:
+  items:
+  - kind: skill
+    path: r/r-defensive-prog
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-document-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-fun-call-stack
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-ggplot2
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-logging
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-manage-data
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-manage-deps
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-manage-resources
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-pharmaverse-adam
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: regulated
+  - kind: skill
+    path: r/r-pharmaverse-shiny
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: regulated
+  - kind: skill
+    path: r/r-pharmaverse-tlg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: regulated
+  - kind: skill
+    path: r/r-program
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-scaffold-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-shinyelectron-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-structure-shiny
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: r/r-test-shiny
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-defensive-prog
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-document-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-fun-call-stack
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-logging
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-manage-data
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-manage-deps
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-program
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-shinyelectron-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-structure-shiny
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/py-test-shiny
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: python/shiny-py-app-pkgs
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: shared/shell-style
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: skill
+    path: shared/writing-style
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: agent
+    path: r/r-pharmaverse
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: regulated
+  - kind: agent
+    path: r/r-program
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: agent
+    path: r/r-shiny-app-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: agent
+    path: python/py-program
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: agent
+    path: python/py-shiny-app-pkg
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
+  - kind: flow
+    path: r/r-test-loop
+    version: 0.1.0
+    owner: mjfrigaard
+    status: stable
+    tier: standard
