@@ -15,6 +15,8 @@ These are the sources the other pages cite, drawn from the skills hub proposal a
 * [MCP Extension Support Matrix](https://modelcontextprotocol.io/extensions/client-matrix)
 * [MCP Inspector skill verification (`--verify`)](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify)
 * [skillsovermcp.com](https://www.skillsovermcp.com/)
+* [Skill Constellations: Tracing the Supply Chain of Agent Skills on GitHub](https://arxiv.org/abs/2610.11169) (Seddik, 2026) and its [data and viewer](https://github.com/FahdSeddik/Skill-Constellations)
+* Vendored skill sources: [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) and [posit-dev/skills](https://github.com/posit-dev/skills) (MIT)
 
 ## Agents and flows
 
@@ -36,6 +38,7 @@ These are the sources the other pages cite, drawn from the skills hub proposal a
 ## Skill sources
 
 * Posit and tidyverse: [R Packages](https://r-pkgs.org/), [Mastering Shiny](https://mastering-shiny.org/), [Shiny for R](https://shiny.posit.co/r/reference/shiny/), [Shiny for Python](https://shiny.posit.co/py/), [py-shiny](https://github.com/posit-dev/py-shiny), [pharmaverse](https://pharmaverse.org/)
+* pharmaverse worked examples: [pharmaverse examples](https://pharmaverse.github.io/examples/) and the [R Clinical Programming Workflow](https://github.com/sol-eng/R-Clinical-Programing-Workflow) (Posit Solutions Engineering)
 * R: [tidyverse style guide](https://github.com/tidyverse/style/), [R for Data Science](https://r4ds.hadley.nz/), [ggplot2: Elegant Graphics for Data Analysis](https://github.com/hadley/ggplot2-book/)
 * Python: [Python for Data Analysis](https://github.com/wesm/pydata-book), [Python Polars: The Definitive Guide](https://github.com/jeroenjanssens/python-polars-the-definitive-guide), [Research Software Engineering with Python](https://github.com/merely-useful/py-rse)
 

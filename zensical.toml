@@ -13,6 +13,8 @@ nav = [
   { "Overlays and evals" = "evals.md" },
   { "Dashboard" = "dashboard.md" },
   { "Coding clients" = "clients.md" },
+  { "Vendored skills" = "vendor.md" },
+  { "Examples" = "examples.md" },
   { "References" = "references.md" },
 ]
 

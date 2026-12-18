@@ -229,3 +229,12 @@ These datasets are already CDISC-formatted — no reshaping needed to demonstrat
 3. Derivation order matters. Date variables must exist before duration variables can be derived from them.
 4. Use `pharmaversesdtm` and `pharmaverseadam` for examples, not ad-hoc CSV files — they follow CDISC naming conventions and structure.
 5. Document each derivation step with a comment stating the CDISC variable name and the source (e.g., `# TRTSDT: first treatment start date from EX`).
+
+---
+
+## Sources
+
+Read these worked examples before deriving a dataset. Copy their derivation order, not their file layout.
+
+* [pharmaverse examples](https://github.com/pharmaverse/examples) ([site](https://pharmaverse.github.io/examples/)): end to end SDTM and ADaM programs. SDTM from raw data with `sdtm.oak`: [DM](https://pharmaverse.github.io/examples/sdtm/dm.html), [AE](https://pharmaverse.github.io/examples/sdtm/ae.html), [VS](https://pharmaverse.github.io/examples/sdtm/vs.html). ADaM with `admiral`: [ADSL](https://pharmaverse.github.io/examples/adam/adsl.html), [ADAE](https://pharmaverse.github.io/examples/adam/adae.html), [ADTTE](https://pharmaverse.github.io/examples/adam/adtte.html), [ADVS](https://pharmaverse.github.io/examples/adam/advs.html), [ADRS](https://pharmaverse.github.io/examples/adam/adrs.html), [ADPC](https://pharmaverse.github.io/examples/adam/adpc.html), [ADPPK](https://pharmaverse.github.io/examples/adam/adppk.html), [ADER](https://pharmaverse.github.io/examples/adam/ader.html).
+* [R Clinical Programming Workflow](https://github.com/sol-eng/R-Clinical-Programing-Workflow) (Posit Solutions Engineering): one pipeline from raw DM and AE through SDTM to ADSL and ADAE, in numbered scripts (`scripts/01_sdtm_dm.R` to `scripts/04_adam_adae.R`). It applies a spec sheet with `metacore`, `metatools` and `xportr`, and writes XPT files. Its spec sheet lacks the MedDRA hierarchy variables (`AEBODSYS`, `AEDECOD`), so its AE table reads `pharmaverseadam::adae` instead.

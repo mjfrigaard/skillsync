@@ -1,0 +1,39 @@
+# Weekly: check each vendored skill against its upstream repository.
+# Upstream changes arrive as a pull request with the catalog entry reset to draft.
+# Never merges anything: a reviewer reads the diff and promotes the skill.
+name: vendor
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          activate-environment: true
+      - run: uv pip install -e tools/skillsync
+      - name: Take upstream changes
+        run: skillsync vendor --update --hub . --summary "$RUNNER_TEMP/summary.md"
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          branch="vendor/$(date +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -m "vendor: take upstream skill changes"
+          git push -u origin "$branch"
+          gh pr create --title "vendor: upstream skill changes" --body-file "$RUNNER_TEMP/summary.md"

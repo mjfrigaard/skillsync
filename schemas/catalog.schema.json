@@ -77,6 +77,40 @@
                   "standard",
                   "regulated"
                 ]
+              },
+              "upstream": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "repo",
+                  "ref",
+                  "path",
+                  "commit",
+                  "license",
+                  "digest"
+                ],
+                "properties": {
+                  "repo": {
+                    "type": "string"
+                  },
+                  "ref": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "commit": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
               }
             }
           }

@@ -277,3 +277,12 @@ shinyApp(ui, server)
 4. Reactive data pipelines must not call `data()` inside a `reactive()` — load datasets at top level, then filter reactively.
 
 5. For teal apps with multiple datasets, define relationships with `join_keys()` so modules can merge ADSL and ADAE correctly.
+
+---
+
+## Sources
+
+Read these worked examples before building an app:
+
+* [pharmaverse examples](https://github.com/pharmaverse/examples) ([site](https://pharmaverse.github.io/examples/)): a [teal app](https://pharmaverse.github.io/examples/interactive/teal.html) on `pharmaverseadam` data.
+* [R Clinical Programming Workflow](https://github.com/sol-eng/R-Clinical-Programing-Workflow) (Posit Solutions Engineering): `teal_app/app.R`, a teal clinical data explorer on the ADSL and ADAE that the pipeline builds, with its own `renv.lock`.

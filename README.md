@@ -45,4 +45,6 @@ zensical build      # static site in site/
 * [Overlays and evals](docs/evals.md): overlays, gold sets, and `skillsync eval`
 * [Dashboard](docs/dashboard.md): what runs where across repositories
 * [Coding clients](docs/clients.md): render agents and skills for Copilot and Claude Code
+* [Vendored skills](docs/vendor.md): pin skills from other repositories with `skillsync vendor`
+* [Examples](docs/examples.md): the example project, the dashboard list, and a planned pharmaverse training site
 * [References](docs/references.md): every source the docs cite

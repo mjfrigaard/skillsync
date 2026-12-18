@@ -28,7 +28,7 @@ The hub holds R and Python skills and five agents. The pharmaverse skills work w
 | `py-program` | Python | General Python code: style, scripts, testing, reproducibility |
 | `py-shiny-app-pkg` | Python | Shiny for Python (Core API) apps built as Python packages |
 
-The two Python agents mirror `r-program` and `r-shiny-app-pkg`. Most Python skills also have an R counterpart, such as `r-test-shiny` and `py-test-shiny`. Skills cite only Posit, tidyverse and pharmaverse documentation plus a few open books (see [References](references.md)).
+The two Python agents mirror `r-program` and `r-shiny-app-pkg`. Most Python skills also have an R counterpart, such as `r-test-shiny` and `py-test-shiny`. Skills cite only Posit, tidyverse and pharmaverse documentation plus a few open books (see [References](references.md)). The hub also holds `skill-creator` from Anthropic and 29 Posit skills, each pinned to an upstream commit (see [Vendored skills](vendor.md)).
 
 ## How a sync works
 
@@ -72,4 +72,6 @@ flowchart TD
 * [Overlays and evals](evals.md): add project files to a skill and score a flow.
 * [Dashboard](dashboard.md): see what runs where across repositories.
 * [Coding clients](clients.md): render agents and skills for Copilot and Claude Code.
+* [Vendored skills](vendor.md): pin skills from other repositories and take their updates through review.
+* [Examples](examples.md): the example project, the dashboard list, and a planned pharmaverse training site.
 * [References](references.md): every source these pages cite.

@@ -21,15 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
       - name: Install skillsync
-        env:
-          HUB_TOKEN: ${{ secrets.SKILLSYNC_HUB_TOKEN }}  # read only token for a private hub
         run: |
-          git config --global url."https://x-access-token:${HUB_TOKEN}@github.com/".insteadOf "https://github.com/"
-          pip install "git+https://github.com/mjfrigaard/skillsync.git#subdirectory=tools/skillsync"
+          uv tool install --python 3.12 \
+            "git+https://github.com/mjfrigaard/skillsync.git#subdirectory=tools/skillsync"
       - name: Update
         id: update
         run: |

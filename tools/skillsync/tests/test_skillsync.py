@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from skillsync import cli, hub, skills
+from skillsync import cli, hub, skills, vendor
 
 HUB = Path(__file__).resolve().parents[3]
 
@@ -450,3 +450,54 @@ def test_render_refuses_to_overwrite(tmp_path, hub_repo, capsys):
     assert cli.main(["sync", "-C", str(proj)]) == 1
     assert "refusing to overwrite .claude/agents/r-program.md" in capsys.readouterr().err
     assert theirs.read_text() == "hand written\n"
+
+
+def upstream_repo(tmp_path, front="name: demo\ndescription: A demo skill.\n"):
+    up = tmp_path / "upstream"
+    (up / "skills/demo").mkdir(parents=True)
+    (up / "skills/demo/SKILL.md").write_text(f"---\n{front}---\n\nBody.\n")
+    (up / "LICENSE").write_text("MIT License\n\nCopyright (c) t\n")
+    git("init", "-q", "-b", "main", cwd=up)
+    git("add", ".", cwd=up)
+    git("commit", "-q", "-m", "skill", cwd=up)
+    return up
+
+
+def test_parse_vendor_url():
+    assert vendor.parse_url("https://github.com/posit-dev/skills/tree/main/quarto/quarto-authoring") == (
+        "https://github.com/posit-dev/skills", "main", "quarto/quarto-authoring")
+    with pytest.raises(vendor.VendorError):
+        vendor.parse_url("https://github.com/posit-dev/skills")
+
+
+def test_vendor_records_upstream_and_refuses_drift(tmp_path, hub_repo, capsys):
+    up = upstream_repo(tmp_path)
+    item = vendor.vendor(hub_repo, str(up), "main", "skills/demo", "ext")
+    assert item["status"] == "draft" and item["upstream"]["license"] == "MIT"
+    assert (hub_repo / "skills/ext/demo/LICENSE.upstream").exists()
+    assert cli.cmd_validate(hub_repo) == 0
+    (hub_repo / "skills/ext/demo/SKILL.md").write_text("---\nname: demo\ndescription: Edited.\n---\n")
+    assert cli.cmd_validate(hub_repo) == 1
+    assert "differs from upstream" in capsys.readouterr().out
+
+
+def test_vendor_check_and_update(tmp_path, hub_repo):
+    up = upstream_repo(tmp_path)
+    vendor.vendor(hub_repo, str(up), "main", "skills/demo", "ext")
+    assert vendor.check(hub_repo) == []
+    (up / "skills/demo/NOTES.md").write_text("new\n")
+    git("add", ".", cwd=up)
+    git("commit", "-q", "-m", "add notes", cwd=up)
+    lines = vendor.check(hub_repo, update=True)
+    assert any("add notes" in line for line in lines)
+    item = [i for i in vendor.vendored(hub_repo) if i["path"] == "ext/demo"][0]
+    assert item["version"] == "0.2.0" and item["status"] == "draft"
+    assert (hub_repo / "skills/ext/demo/NOTES.md").exists()
+    assert vendor.drift_errors(hub_repo) == []
+
+
+def test_vendor_refuses_permission_grants(tmp_path, hub_repo):
+    up = upstream_repo(tmp_path, front="name: demo\ndescription: d\nallowed-tools: Bash\n")
+    with pytest.raises(vendor.VendorError, match="permissionGrants"):
+        vendor.vendor(hub_repo, str(up), "main", "skills/demo", "ext")
+    assert not (hub_repo / "skills/ext/demo").exists()

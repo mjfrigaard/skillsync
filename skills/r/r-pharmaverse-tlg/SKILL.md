@@ -240,3 +240,12 @@ freq(
 3. Column order for treatment arms: Placebo → low dose → high dose → Total.
 4. Percentages are always subject-based (subjects with event / subjects in population), not event-based.
 5. Use `as_gt()` to convert `{gtsummary}` output to `{gt}` before applying custom styling — do not mix `{gtsummary}` modifiers with raw `{gt}` after the conversion.
+
+---
+
+## Sources
+
+Read these worked examples before building a table. They use `rtables` and `tern`, which complement the packages above.
+
+* [pharmaverse examples](https://github.com/pharmaverse/examples) ([site](https://pharmaverse.github.io/examples/)): [demographics](https://pharmaverse.github.io/examples/tlg/demographic.html), [adverse events](https://pharmaverse.github.io/examples/tlg/adverse_events.html) and [pharmacokinetic](https://pharmaverse.github.io/examples/tlg/pharmacokinetic.html) tables built from `pharmaverseadam`.
+* [R Clinical Programming Workflow](https://github.com/sol-eng/R-Clinical-Programing-Workflow) (Posit Solutions Engineering): demographics and adverse event tables with `rtables` and `tern` (`scripts/05_tlg_demographic.R`, `scripts/06_tlg_adverse_events.R`), PDF export (`scripts/07_tlg_pdf_export.R`) and supporting `ggplot2` figures (`scripts/08_tlg_plots.R`).

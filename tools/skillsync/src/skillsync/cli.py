@@ -13,6 +13,10 @@ Commands (run in the project folder that holds skills.app.yaml):
                                   build the read only dashboard page
   skillsync serve --hub SRC [--revision REF]
                                   serve the hub's skills over MCP (SEP-2640) on stdio
+  skillsync vendor URL --group G [--hub PATH]
+                                  copy an upstream skill folder (GitHub tree URL) at its commit
+  skillsync vendor --check|--update [--hub PATH] [--summary F]
+                                  list or take upstream changes to vendored skills
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ from pathlib import Path
 
 import yaml
 
-from . import skills
+from . import skills, vendor
 from .hub import (Hub, HubError, check_schema, enforce, llm_roles, load_yaml, newest_release, sha256,
                   skill_frontmatter)
 
@@ -291,7 +295,7 @@ def load_flow(project: Path, manifest: str, flow: str):
         from pyagentspec.serialization import AgentSpecDeserializer
         from wayflowcore.agentspec import AgentSpecLoader
     except ImportError:
-        raise FlowError("skillsync run needs the run extra: pip install 'skillsync[run]'") from None
+        raise FlowError("skillsync run needs the run extra: uv pip install 'skillsync[run]'") from None
     bindings = load_yaml(project / install["agents"] / "components.yaml")
     bindings = {role: {k: os.path.expandvars(v) if isinstance(v, str) else v for k, v in c.items()}
                 for role, c in bindings.items()}
@@ -482,6 +486,7 @@ def cmd_validate(hub_root: Path) -> int:
             best = max((v["score"] for v in (load_yaml(scores) or {}).values()), default=None) if scores.exists() else None
             if not gold.exists() or best is None or best < load_yaml(gold).get("threshold", 1.0):
                 errors.append(f"flow {path}: validated needs a gold set and a recorded score at its threshold")
+    errors += vendor.drift_errors(hub.root)
     for (kind, path) in catalog:
         files = {"skill": hub.skill_dir, "agent": hub.agent_file, "flow": hub.flow_file}[kind](path)
         if not files.exists():
@@ -492,10 +497,29 @@ def cmd_validate(hub_root: Path) -> int:
     return 1 if errors else 0
 
 
+def cmd_vendor(hub_root: Path, url: str | None, group: str | None, check: bool, update: bool,
+               summary: Path | None) -> int:
+    """Vendor one upstream skill, or check every vendored skill against its upstream."""
+    if check:
+        lines = vendor.check(hub_root, update)
+        report = "\n".join(["## Upstream skill changes", ""] + (lines or ["* none"])) + "\n"
+        if summary:
+            summary.write_text(report)
+        print(report)
+        return 0
+    if not url or not group:
+        print("skillsync: vendor needs a GitHub tree URL and --group", file=sys.stderr)
+        return 2
+    item = vendor.vendor(hub_root, *vendor.parse_url(url), group)
+    print(f"vendored {item['path']} at {item['upstream']['commit'][:12]} ({item['upstream']['license']}); "
+          f"catalog version {item['version']}, status {item['status']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         return _main(argv)
-    except HubError as e:
+    except (HubError, vendor.VendorError) as e:
         print(f"skillsync: {e}", file=sys.stderr)
         return 1
 
@@ -503,8 +527,8 @@ def main(argv: list[str] | None = None) -> int:
 def _main(argv: list[str] | None) -> int:
     p = argparse.ArgumentParser(prog="skillsync", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["validate", "status", "diff", "sync", "update", "run", "eval", "serve", "dashboard"])
-    p.add_argument("flow", nargs="?", help="flow to run, for example r/r-test-loop")
+    p.add_argument("command", choices=["validate", "status", "diff", "sync", "update", "run", "eval", "serve", "dashboard", "vendor"])
+    p.add_argument("flow", nargs="?", help="flow to run, for example r/r-test-loop; vendor: GitHub tree URL")
     p.add_argument("-i", "--input", action="append", default=[], help="flow input as key=value")
     p.add_argument("-C", "--project", default=".", type=Path, help="project folder")
     p.add_argument("-f", "--manifest", default="skills.app.yaml")
@@ -514,7 +538,12 @@ def _main(argv: list[str] | None) -> int:
     p.add_argument("--record", type=Path, help="eval: merge the score into this YAML file")
     p.add_argument("-c", "--config", type=Path, default=Path("dashboard.yaml"), help="dashboard: hub and projects")
     p.add_argument("-o", "--out", type=Path, default=Path("dashboard.html"), help="dashboard: page to write")
+    p.add_argument("--group", help="vendor: hub skill group, for example posit")
+    p.add_argument("--check", action="store_true", help="vendor: list upstream changes")
+    p.add_argument("--update", action="store_true", help="vendor: take upstream changes")
     a = p.parse_args(argv)
+    if a.command == "vendor":
+        return cmd_vendor(Path(a.hub or "."), a.flow, a.group, a.check or a.update, a.update, a.summary)
     if a.command == "validate":
         return cmd_validate(Path(a.hub or "."))
     if a.command == "dashboard":

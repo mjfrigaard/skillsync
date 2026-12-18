@@ -74,7 +74,9 @@ skillsync/
 ├── skills/                  # Agent Skills folders: SKILL.md, scripts/, references/
 │   ├── r/                   # 16 R skills (packages, Shiny, testing, ggplot2, pharmaverse)
 │   ├── python/              # 11 Python and Shiny for Python skills
-│   └── shared/              # shell-style, writing-style
+│   ├── shared/              # shell-style, writing-style
+│   ├── anthropic/           # skill-creator (vendored)
+│   └── posit/               # 29 Posit skills (vendored)
 ├── agents/                  # Agent Spec Agent components (llm_config is a $component_ref)
 │   ├── r/                   # r-program, r-shiny-app-pkg, r-pharmaverse (role: coder)
 │   └── python/              # py-program, py-shiny-app-pkg (role: coder)
@@ -89,5 +91,5 @@ skillsync/
 ├── examples/
 │   ├── r-app-pkg/           # a sample project manifest and consumer update workflow
 │   └── dashboard.yaml       # projects the dashboard reads
-└── .github/workflows/       # validate and docs (push, pull request; docs deploys to Pages) and dashboard (daily)
+└── .github/workflows/       # validate and docs (push, pull request; docs deploys to Pages) and dashboard (daily), vendor (weekly)
 ```

@@ -2,6 +2,8 @@
 
 `skillsync` runs on your own machine by default, and [Get started](getting-started.md) covers that case. This page is for when your agent work runs on a cloud virtual machine (VM) instead, reached over SSH, such as an AWS EC2 instance or an Azure VM. `skillsync` needs three things on that machine: Python 3.10 or later, `git`, and read access to the hub repository. Nothing in the tool is specific to AWS or Azure, so the steps are the same on both.
 
+This hub is public, so a VM can install it over HTTPS with no key: `uv tool install --python 3.12 "git+https://github.com/mjfrigaard/skillsync.git#subdirectory=tools/skillsync"`. The SSH steps below are for a hub kept in a private repository, such as an organization's copy.
+
 ## How the VM reaches the hub
 
 Your GitHub key stays on your laptop. The VM borrows it through the forwarded SSH agent to read the hub, as the diagram below shows:

@@ -43,4 +43,4 @@ A pinned branch such as `main` has no releases to move between. For a branch, `s
 
 A passing update opens a pull request with the summary as its body. A release that breaks policy opens an issue instead. The project's own CI then runs its tests on the pull request, and the workflow never merges.
 
-The hub repository is private, so the workflow's `pip install` from GitHub needs a token with read access to it.
+The hub repository is public, so the workflow installs `skillsync` from GitHub with `uv tool install` and needs no token. A hub kept in a private repository needs a read only token, passed to `git` before the install.

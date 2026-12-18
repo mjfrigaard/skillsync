@@ -55,19 +55,19 @@ spec:
     tier: standard
   - kind: skill
     path: r/r-pharmaverse-adam
-    version: 0.1.0
+    version: 0.2.0
     owner: mjfrigaard
     status: stable
     tier: regulated
   - kind: skill
     path: r/r-pharmaverse-shiny
-    version: 0.1.0
+    version: 0.2.0
     owner: mjfrigaard
     status: stable
     tier: regulated
   - kind: skill
     path: r/r-pharmaverse-tlg
-    version: 0.1.0
+    version: 0.2.0
     owner: mjfrigaard
     status: stable
     tier: regulated
@@ -215,3 +215,393 @@ spec:
     owner: mjfrigaard
     status: stable
     tier: standard
+  - kind: skill
+    path: anthropic/skill-creator
+    version: 0.1.0
+    owner: anthropics
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/anthropics/skills
+      ref: main
+      path: skills/skill-creator
+      commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+      license: Apache-2.0
+      digest: b016b0011ee9cee8ba46dfed19ccde8f1d8e0ea6edc60ea90b3962d35e8b013a
+  - kind: skill
+    path: posit/alt-text
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: alt-text
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 6c29dc6836326d23feb01f20c235e3e769579e18eec8ef78d6a5466d872201ec
+  - kind: skill
+    path: posit/brand-yml
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: brand-yml
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 0139b37699925507d6bb4042f9211c1ea1724bf73622d0502e04079b596b6584
+  - kind: skill
+    path: posit/deploy-to-connect
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: connect/deploy-to-connect
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: d667b5e2eec2dea6ad70bf95029267e36fc7b345a135b0374c6906405d625d43
+  - kind: skill
+    path: posit/pr-create
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: github/pr-create
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: dad8b161c3082f1be71913bfe0f3110e12469f1d74e195f91c1c2e7f203e2af0
+  - kind: skill
+    path: posit/pr-description
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: github/pr-description
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 8731f0c8633708a54ea591ce1506a4f9c994abd040b826d56a774ea9a4d981af
+  - kind: skill
+    path: posit/pr-threads-address
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: github/pr-threads-address
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 2f5b94aa491f8761a7682a74fa14d02adf719d1ceae938c9bbde10114a9eb864
+  - kind: skill
+    path: posit/pr-threads-resolve
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: github/pr-threads-resolve
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 756ec960264628ad1d6d77734851bff7db54503a9d78cdb8bf92f748a91f958e
+  - kind: skill
+    path: posit/maintainer-decline
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: open-source/maintainer-decline
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 23de7fd00c226383ee7cbfff07eb9c5f1b1ea3b14ee0a82186683f6ff686917f
+  - kind: skill
+    path: posit/release-post
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: open-source/release-post
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 06aad994d80d8f1333b1e6184a4df6a2665dd117680c46c2a17c7a20e08044a6
+  - kind: skill
+    path: posit/critical-code-reviewer
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: posit-dev/critical-code-reviewer
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 75359c09c56c4ccfdf4688494a9c01756109a9b2e60bf3e52ca92a4804c742cf
+  - kind: skill
+    path: posit/describe-design
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: posit-dev/describe-design
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 6257c1487cb6c7f8ed79b9388b26853ca3a3cb40aea7871c3ebdc71bb367b03f
+  - kind: skill
+    path: posit/implement
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: posit-dev/implement
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: c528e0ea12acb02cc5d6584b4a959b349b2efc04ce88ffb142a0b1136aaafc25
+  - kind: skill
+    path: posit/new-work
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: posit-dev/new-work
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 2e43a364f6fb5c2ab4f8862d9531c772f39d01b151899c5e942b9a600fb82ee4
+  - kind: skill
+    path: posit/review-testing
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: posit-dev/review-testing
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 19a8e5334de2e3c35bca7386fbc6e5a313f57e45082f34b846e43b9f486bf254
+  - kind: skill
+    path: posit/working-on
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: posit-dev/working-on
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: e66623de8bc179afd14f5cdd5307b77f4251824856eedfb62c22e27798c43bbd
+  - kind: skill
+    path: posit/quarto-authoring
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: quarto/quarto-authoring
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: bd51e925cbe3c21c4684ddd0d51fb542aa998f3229e021dee0f07cb64bcac7f6
+  - kind: skill
+    path: posit/r-cli-app
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-cli-app
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: f1b40c986207dd86d70e749065aee09da8e57004f4759a462671b06a2221c45d
+  - kind: skill
+    path: posit/r-cli
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-cli
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 1f48325dac84dabe2e0332314ea7c850626b056e512c0a48bccbf9e745d62413
+  - kind: skill
+    path: posit/r-cran-extrachecks
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-cran-extrachecks
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 7926d5356b55b7109d9bd3c3a80cae682bdf246b079a187df68d3f7c4d494e68
+  - kind: skill
+    path: posit/r-cran-status
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-cran-status
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: badac1e62dffa4b2e27f652544597938508ea114d030cade6b4e6b7a0403d738
+  - kind: skill
+    path: posit/r-lifecycle
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-lifecycle
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 764879664ea0f39e1a4db385ebd3dd21bba0b45a9e1fac053bc33fec48968ae0
+  - kind: skill
+    path: posit/r-mirai
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-mirai
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 05441dcf75472b5a3986698f6cf1d3f4ad5608bb14380cd757fae9e2c2c16efd
+  - kind: skill
+    path: posit/r-package-development
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-package-development
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 97ba8e9f66f32886f55ad2c72f86d538fc471355aeebc6058d8f22d00301367a
+  - kind: skill
+    path: posit/r-testthat
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-testthat
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 21ce7314f78ae1342a18d172f6fde946cb2476f46a1944baddce1377917273d2
+  - kind: skill
+    path: posit/r-tidyverse-style
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: r-lib/r-tidyverse-style
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 0a132a694ec25d37037ff76a597b6a2d2492e54049c3804382b2b4ac9a93434f
+  - kind: skill
+    path: posit/shiny-bslib-theming
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: shiny/shiny-bslib-theming
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 0f83fde8c5d19faeec15b241d97eeb61be9a5f5a7bba61752a0b3204d9f13974
+  - kind: skill
+    path: posit/shiny-bslib
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: shiny/shiny-bslib
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 240536346b34f01541202f39bdd1667cf4d0d0d16db065670ada3241588b0cf9
+  - kind: skill
+    path: posit/shiny-py-optimize
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: shiny/shiny-py-optimize
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 69bc8b225b8f589308b80061d41e223e20e0fda61d13a67163e9d7ea0b28188d
+  - kind: skill
+    path: posit/shiny-r-optimize
+    version: 0.1.0
+    owner: posit-dev
+    status: draft
+    tier: standard
+    upstream:
+      repo: https://github.com/posit-dev/skills
+      ref: main
+      path: shiny/shiny-r-optimize
+      commit: 2cacc6651c71834cdfa2055be63642c743669c2a
+      license: MIT
+      digest: 744a24e5b75aaca810aeeac3d89a5a2474a32f78fa7c34ad41c8890ce814894a
